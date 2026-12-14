@@ -6,7 +6,7 @@ StreetLens is a browser-only road-scene exploration prototype for vulnerable roa
 
 - **Overview** — platform status, capabilities, a 3D simulation preview, and one-click scenario launches.
 - **Simulation** — deterministic swept-path, occlusion, trajectory, and hypothetical counterfactual demonstrations. Values shown here are simulation values.
-- **Video Lab** — MP4/WebM preview, frame stepping, local object detection, tracking overlays, confidence controls, and optional four-point ground-plane calibration.
+- **Video Lab** — MP4/WebM preview, a one-click real traffic sample, frame stepping, local object detection, tracking overlays, confidence controls, live analysis summaries, CSV/JSON exports, and optional four-point ground-plane calibration.
 - **Analysis** — tracks, sampled image-space paths, constant-velocity proximity candidates, and measurement provenance.
 - **Report** — print-to-PDF and CSV export of current detections and available measurements.
 - **Research** — surrogate safety definitions, intended datasets, and literature anchors.
@@ -32,6 +32,8 @@ The Vite development URL is `http://localhost:5173/`.
 ## Local video processing and privacy
 
 Choose an MP4 or WebM file (up to 500 MB) in Video Lab. The browser creates an object URL and decodes frames locally. At most one frame is sampled per configured interval (300–2000 ms); input frames are resized to at most 640×360, transferred to a dedicated worker, and closed after inference. The worker performs detection and association without sending frame data to a server. No video-frame telemetry or frame contents are logged.
+
+Use **Load sample video** to play real Golden Gate Bridge traffic footage hosted by Wikimedia Commons, then choose **Start local detection** to analyze it in the browser. The sample is credited to Editor under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) with its [Wikimedia Commons source page](https://commons.wikimedia.org/wiki/File:Traffic_on_bridge_at_night.webm). After detections appear, download the sampled results as CSV or a JSON report. Exports contain the last 80 sampled frames and label proximity cues as image-space review prompts, not collision predictions.
 
 The detector is lazy: it loads only after **Start local detection**. On first use, the browser downloads the MediaPipe WebAssembly runtime from jsDelivr and the EfficientDet Lite0 model from Google Cloud Storage. These asset requests expose ordinary request metadata to those hosts, but StreetLens does not send video frames, thumbnails, detections, or clip names to them. The model and runtime remain in browser memory/cache. The source URLs and version are in `src/workers/detector.worker.ts`. To run without those hosts, serve matching MediaPipe WASM files and model weights locally and update `WASM_BASE` and the model URL there.
 
