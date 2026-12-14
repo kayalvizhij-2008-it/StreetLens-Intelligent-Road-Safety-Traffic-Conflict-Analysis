@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #06090f;
+    color: #f8fafc;
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #06090f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+
+  ::selection {
+    background: rgb(34 211 238 / 0.28);
+    color: #cffafe;
+  }
+}
+
+@layer components {
+  /* Matte / glass telemetry surfaces used across the workbench. */
+  .panel {
+    @apply bg-[#0B111B]/85 backdrop-blur-md border border-white/10 rounded-xl;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wide;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06090F];
+  }
+}
+
+/* Deterministic radial ambient accents — no animated / clashing gradients. */
+.ambient-wash {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgb(34 211 238 / 0.10), transparent 62%),
+    radial-gradient(760px 460px at 92% 4%, rgb(129 140 248 / 0.09), transparent 60%),
+    radial-gradient(1000px 700px at 50% 120%, rgb(245 158 11 / 0.05), transparent 65%);
+}
+
+.overview-canvas {
+  background:
+    radial-gradient(900px 560px at 10% -8%, rgb(217 153 62 / 0.11), transparent 64%),
+    radial-gradient(760px 520px at 93% 2%, rgb(31 116 91 / 0.14), transparent 62%),
+    linear-gradient(180deg, #080c0d 0%, #06090f 62%);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
